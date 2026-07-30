@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Clínica Dental Happy Dent | La satisfacción de tu sonrisa</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Animación Reveal al Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .shadow-ambient { box-shadow: 0 8px 24px rgba(0, 50, 138, 0.08); }
+        
+        /* Animación Flotante Continuo para la tarjeta del Hero */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-float {
+            animation: float 1.5s ease-in-out infinite;
+        }
+    </style>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#00328a",
+                        "primary-dark": "#001a5e",
+                        "secondary": "#008837",
+                        "secondary-dark": "#006d2c",
+                        "tertiary": "#0a2540",
+                        "surface": "#ffffff",
+                        "background": "#f8fafc",
+                        "on-background": "#0f172a",
+                        "on-surface-variant": "#475569",
+                        "outline-variant": "#e2e8f0"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-white">
+
+    <!-- TopNavBar -->
+    <header class="bg-surface/95 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant/60 shadow-sm transition-all duration-300" id="main-nav">
+        <div class="flex justify-between items-center px-6 sm:px-12 h-20 w-full max-w-7xl mx-auto">
+            
+            <!-- Logo Brand -->
+            <a href="#" class="flex items-center gap-3">
+                <img src="img/logo.jpg" alt="Happy Dent Logo" class="h-16 w-auto object-contain">
+                <div class="flex flex-col">
+                    <span class="font-headline font-extrabold text-xl text-primary leading-none tracking-tight">HAPPY DENT</span>
+                    <span class="font-body text-[10px] tracking-widest text-secondary font-bold uppercase mt-1">Clínica Dental</span>
+                </div>
+            </a>
+
+            <!-- Enlaces Escritorio -->
+            <nav class="hidden md:flex gap-8 items-center font-headline text-xs uppercase tracking-wider font-semibold text-on-surface-variant">
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#inicio">Inicio</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#tratamientos">Tratamientos</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#casos">Antes y Después</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#sedes">Nuestras Sedes</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#faq">Preguntas</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#opiniones">Opiniones</a>
+            </nav>
+
+            <!-- Botones Cita -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="https://wa.me/51952429403?text=¡Hola!%20Deseo%20agendar%20mi%20consulta%20gratuita%20en%20Happy%20Dent." target="_blank" class="bg-secondary hover:bg-secondary-dark text-white px-5 py-2.5 rounded-xl font-headline text-xs uppercase tracking-wider font-bold transition-all shadow-md flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">calendar_month</span>
+                    Consulta Gratis
+                </a>
+            </div>
+
+            <!-- Botón Móvil -->
+            <button class="md:hidden text-primary focus:outline-none p-1" id="mobile-menu-btn" aria-label="Abrir Menú">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Drawer Menú Móvil -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="mobile-sidebar" class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-surface z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-8">
+        <div>
+            <div class="flex justify-between items-center pb-6 border-b border-outline-variant">
+                <span class="font-headline font-bold text-lg text-primary">HAPPY DENT</span>
+                <button id="close-menu-btn" class="text-primary p-1">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+            <nav class="py-8 flex flex-col space-y-6 font-headline text-xs uppercase tracking-widest text-on-surface-variant font-bold">
+                <a href="#inicio" class="mobile-link hover:text-primary">Inicio</a>
+                <a href="#tratamientos" class="mobile-link hover:text-primary">Tratamientos</a>
+                <a href="#casos" class="mobile-link hover:text-primary">Antes y Después</a>
+                <a href="#sedes" class="mobile-link hover:text-primary">Nuestras Sedes</a>
+                <a href="#faq" class="mobile-link hover:text-primary">Preguntas Frecuentes</a>
+                <a href="#opiniones" class="mobile-link hover:text-primary">Opiniones</a>
+            </nav>
+        </div>
+        <div>
+            <a href="https://wa.me/51952429403?text=¡Hola!%20Deseo%20agendar%20mi%20consulta%20gratuita." target="_blank" class="mobile-link w-full block text-center bg-secondary text-white font-headline text-xs uppercase tracking-widest font-bold py-4 rounded-xl shadow-md">
+                Consulta Gratis por WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <main class="pt-20">
+    <!-- Hero Section -->
+    <section id="inicio" class="relative w-full max-w-7xl mx-auto px-6 sm:px-12 py-12 md:py-20 grid md:grid-cols-2 gap-12 items-center reveal">
+        <div class="flex flex-col gap-6 z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-secondary/10 text-secondary-dark rounded-full w-fit border border-secondary/20">
+                <span class="material-symbols-outlined text-lg">stars</span>
+                <span class="font-headline font-bold text-xs uppercase tracking-wider">¡La Consulta es Totalmente GRATIS!</span>
+            </div>
+            <h1 class="font-headline text-4xl sm:text-6xl text-primary font-extrabold leading-tight">
+                La satisfacción de <br/>
+                <span class="text-secondary-dark">tu sonrisa.</span>
+            </h1>
+            <p class="font-body text-base sm:text-lg text-on-surface-variant max-w-md leading-relaxed">
+                Atención profesional sin dolor con el <strong class="text-primary font-semibold">Dr. Samuel Huarache</strong> y su equipo especialista. Devolvemos la salud y belleza a tus dientes.
+            </p>
+            
+            <!-- 1. CAMBIO DE BOTONES: Ahora uno lleva a WhatsApp y el otro a Servicios -->
+            <div class="flex flex-col sm:flex-row gap-4 mt-2">
+                <a href="https://wa.me/51952429403?text=¡Hola!%20Deseo%20agendar%20una%20cita%20gratuita%20en%20Happy%20Dent." target="_blank" class="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-headline text-sm font-bold uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2">
+                    Agendar Cita Gratis
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+                <a href="#tratamientos" class="px-8 py-4 rounded-xl border-2 border-secondary text-secondary-dark font-headline text-sm font-bold uppercase tracking-wider hover:bg-secondary/5 transition-all flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined">dentistry</span>
+                    Ver Tratamientos
+                </a>
+            </div>
+
+            <!-- Métricas Visuales -->
+            <div class="grid grid-cols-3 gap-4 pt-6 mt-4 border-t border-outline-variant/60 text-center sm:text-left">
+                <div>
+                    <span class="font-headline font-extrabold text-2xl text-primary block">3 Sedes</span>
+                    <span class="text-xs text-on-surface-variant font-medium">Cañete e Imperial</span>
+                </div>
+                <div>
+                    <span class="font-headline font-extrabold text-2xl text-primary block">+2,800</span>
+                    <span class="text-xs text-on-surface-variant font-medium">Pacientes Felices</span>
+                </div>
+                <div>
+                    <span class="font-headline font-extrabold text-2xl text-secondary-dark block">100%</span>
+                    <span class="text-xs text-on-surface-variant font-medium">Sin Dolor</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. TARJETA MÁS GRANDE (h-[580px]) Y 3. RECUADRO FLOTANTE CON ANIMACIÓN (animate-float) -->
+        <div class="relative h-[420px] sm:h-[580px] rounded-3xl overflow-hidden shadow-ambient">
+            <img class="absolute inset-0 w-full h-full object-cover" alt="Pacientes Felices Happy Dent" src="img/hero.jpg"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary-dark/60 via-transparent to-transparent"></div>
+            
+            <!-- Recuadro flotante con animación infinita suave -->
+            <div class="absolute bottom-6 left-6 right-6 bg-surface/95 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-white/50 flex items-center gap-4 animate-float">
+                <div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center text-secondary-dark shrink-0">
+                    <span class="material-symbols-outlined text-2xl">sentiment_very_satisfied</span>
+                </div>
+                <div>
+                    <p class="font-headline font-bold text-base text-primary leading-tight">Cada sonrisa necesita un plan diferente</p>
+                    <p class="text-xs text-on-surface-variant mt-0.5">Diagnóstico personalizado e integral</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Banner Consulta Gratis -->
+        <section class="bg-primary text-white py-8 border-y border-primary-dark/30">
+            <div class="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-4xl text-secondary">verified</span>
+                    <div>
+                        <h3 class="font-headline text-xl font-bold">¿Primera vez en Happy Dent?</h3>
+                        <p class="text-sm text-white/80">Tu evaluación y diagnóstico clínico inicial no tienen costo alguno.</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/51952429403?text=¡Hola!%20Quiero%20mi%20consulta%20gratuita." target="_blank" class="bg-secondary hover:bg-secondary-dark text-white px-8 py-3.5 rounded-xl font-headline text-xs uppercase tracking-widest font-extrabold shadow-md transition-all shrink-0">
+                    Reclamar Consulta Gratis
+                </a>
+            </div>
+        </section>
+
+        <!-- Tratamientos (Catálogo Visual) -->
+        <section id="tratamientos" class="w-full bg-surface-container-low py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-6 sm:px-12">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-xs font-headline font-bold uppercase tracking-widest text-secondary-dark block mb-2">Atención Especializada</span>
+                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4">Nuestros Tratamientos</h2>
+                    <p class="font-body text-base text-on-surface-variant max-w-xl mx-auto">Tecnología moderna y procedimientos seguros para cuidar la salud bucal de toda tu familia.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/60 shadow-sm hover:shadow-md transition-all reveal group">
+                        <div class="h-48 overflow-hidden bg-slate-100 relative">
+                            <img src="img/tratamiento_ortodoncia.jpg" alt="Ortodoncia Brackets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-3">
+                                <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-primary mb-2">Ortodoncia (Brackets)</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Alineación perfecta, corrección de mordida y estética dental con brackets metálicos y estéticos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/60 shadow-sm hover:shadow-md transition-all reveal group">
+                        <div class="h-48 overflow-hidden bg-slate-100 relative">
+                            <img src="img/tratamiento_limpieza.jpg" alt="Limpieza Dental Profunda" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary-dark mb-3">
+                                <span class="material-symbols-outlined text-2xl">clean_hands</span>
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-primary mb-2">Limpieza Profunda & Blanqueamiento</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Eliminación de sarro, sarro subgingival, mal aliento y aclaramiento de tonos para dientes más blancos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/60 shadow-sm hover:shadow-md transition-all reveal group">
+                        <div class="h-48 overflow-hidden bg-slate-100 relative">
+                            <img src="img/tratamiento_endodoncia.jpg" alt="Endodoncia sin dolor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-3">
+                                <span class="material-symbols-outlined text-2xl">healing</span>
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-primary mb-2">Endodoncia (Sin Dolor)</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Tratamiento de conducto con anestesia de alta efectividad para salvar tu diente natural y eliminar la infección.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/60 shadow-sm hover:shadow-md transition-all reveal group">
+                        <div class="h-48 overflow-hidden bg-slate-100 relative">
+                            <img src="img/tratamiento_cirugia.jpg" alt="Cirugía Tercera Molar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-3">
+                                <span class="material-symbols-outlined text-2xl">medical_services</span>
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-primary mb-2">Cirugía de Tercera Molar</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Extracción rápida y segura de muelas del juicio impactadas con recuperaciones cómodas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/60 shadow-sm hover:shadow-md transition-all reveal group">
+                        <div class="h-48 overflow-hidden bg-slate-100 relative">
+                            <img src="img/tratamiento_protesis.jpg" alt="Prótesis e Implantes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-3">
+                                <span class="material-symbols-outlined text-2xl">verified</span>
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-primary mb-2">Prótesis e Implantes Dentales</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Recupera la capacidad de masticar con firmeza y sonreír sin pena con dientes fijos o removibles.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/60 shadow-sm hover:shadow-md transition-all reveal group">
+                        <div class="h-48 overflow-hidden bg-slate-100 relative">
+                            <img src="img/tratamiento_odontopediatria.jpg" alt="Odontopediatría" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary-dark mb-3">
+                                <span class="material-symbols-outlined text-2xl">face</span>
+                            </div>
+                            <h3 class="font-headline font-bold text-xl text-primary mb-2">Odontopediatría & Curaciones</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Atención dental con amor y paciencia para los más pequeños de la casa, resinas estéticas y fluorización.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Casos Clínicos (Antes y Después) -->
+        <section id="casos" class="py-16 md:py-24 px-6 sm:px-12 bg-surface border-t border-outline-variant/60">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4">Antes y Después</h2>
+                    <p class="font-body text-base text-on-surface-variant max-w-xl mx-auto">Resultados reales logrados por el Dr. Samuel Huarache y el equipo de Happy Dent.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Tarjeta 1 -->
+                    <div class="bg-background p-6 rounded-3xl border border-outline-variant/60 shadow-sm flex flex-col justify-between reveal">
+                        <div>
+                            <div class="grid grid-cols-2 gap-2 mb-6 rounded-2xl overflow-hidden relative">
+                                <div class="relative h-40 bg-slate-200">
+                                    <img src="img/caso1_antes.jpg" alt="Antes Carillas" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-2 left-2 bg-stone-900/80 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Antes</span>
+                                </div>
+                                <div class="relative h-40 bg-slate-200">
+                                    <img src="img/caso1_despues.jpg" alt="Después Carillas" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-2 right-2 bg-secondary-dark text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Después</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-secondary-dark block mb-1">Estética Dental</span>
+                            <h3 class="font-headline font-bold text-2xl text-primary mb-2">Carillas de Resina</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Cierre de espacios entre dientes (diastema) y diseño de sonrisa continuo en una sola sesión.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="bg-background p-6 rounded-3xl border border-outline-variant/60 shadow-sm flex flex-col justify-between reveal">
+                        <div>
+                            <div class="grid grid-cols-2 gap-2 mb-6 rounded-2xl overflow-hidden relative">
+                                <div class="relative h-40 bg-slate-200">
+                                    <img src="img/caso2_antes.jpg" alt="Antes Ortodoncia" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-2 left-2 bg-stone-900/80 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Antes</span>
+                                </div>
+                                <div class="relative h-40 bg-slate-200">
+                                    <img src="img/caso2_despues.jpg" alt="Después Ortodoncia" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-2 right-2 bg-secondary-dark text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Después</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-secondary-dark block mb-1">Ortodoncia</span>
+                            <h3 class="font-headline font-bold text-2xl text-primary mb-2">Alineación de Mordida</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Corrección de apiñamiento severo con brackets, logrando simetría facial y excelente mordida.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="bg-background p-6 rounded-3xl border border-outline-variant/60 shadow-sm flex flex-col justify-between reveal">
+                        <div>
+                            <div class="grid grid-cols-2 gap-2 mb-6 rounded-2xl overflow-hidden relative">
+                                <div class="relative h-40 bg-slate-200">
+                                    <img src="img/caso3_antes.jpg" alt="Antes Profilaxis" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-2 left-2 bg-stone-900/80 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Antes</span>
+                                </div>
+                                <div class="relative h-40 bg-slate-200">
+                                    <img src="img/caso3_despues.jpg" alt="Después Profilaxis" class="w-full h-full object-cover">
+                                    <span class="absolute bottom-2 right-2 bg-secondary-dark text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Después</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-secondary-dark block mb-1">Limpieza Profunda</span>
+                            <h3 class="font-headline font-bold text-2xl text-primary mb-2">Eliminación de Sarro</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed">Limpieza ultrasónica completa con profilaxis, devolviendo el tono natural a los dientes.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Nuestras Sedes en Cañete -->
+        <section id="sedes" class="w-full py-16 md:py-24 bg-surface-container-low border-t border-outline-variant/60">
+            <div class="max-w-7xl mx-auto px-6 sm:px-12">
+                <div class="mb-16 text-center md:text-left reveal">
+                    <span class="text-xs font-headline font-bold uppercase tracking-widest text-secondary-dark block mb-2">Cerca de Ti</span>
+                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4">Encuéntranos en Nuestras Sedes</h2>
+                    <p class="font-body text-base text-on-surface-variant max-w-xl">Atención de primera en Imperial y San Vicente de Cañete.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Sede 1 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-sm border border-outline-variant/60 flex flex-col justify-between reveal">
+                        <div class="h-48 relative bg-slate-200">
+                            <img class="w-full h-full object-cover" alt="Sede Imperial 1 Happy Dent" src="img/sede_imperial1.jpg"/>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full font-headline font-bold text-[10px] uppercase tracking-wider mb-3">Sede Imperial 1</span>
+                                <h3 class="font-headline font-bold text-xl text-primary mb-1">Jr. El Carmen 421</h3>
+                                <p class="text-xs text-on-surface-variant mb-4">Imperial - Cañete<br/><span class="font-semibold text-secondary-dark">Ref: Frente a Financiera QAPAQ</span></p>
+                            </div>
+                            <div class="pt-4 border-t border-outline-variant/60 flex items-center justify-between">
+                                <a href="tel:952429403" class="text-xs font-bold text-primary flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-sm">phone</span> 952 429 403
+                                </a>
+                                <a href="https://maps.app.goo.gl/W6L1RC6ghCJHTGKc7" target="_blank" class="text-xs font-bold text-secondary-dark hover:underline">Cómo llegar →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sede 2 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-sm border border-outline-variant/60 flex flex-col justify-between reveal">
+                        <div class="h-48 relative bg-slate-200">
+                            <img class="w-full h-full object-cover" alt="Sede Imperial 2 Happy Dent" src="img/sede_imperial2.jpg"/>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full font-headline font-bold text-[10px] uppercase tracking-wider mb-3">Sede Imperial 2</span>
+                                <h3 class="font-headline font-bold text-xl text-primary mb-1">Jr. El Carmen 437</h3>
+                                <p class="text-xs text-on-surface-variant mb-4">Imperial - Cañete<br/><span class="font-semibold text-secondary-dark">Ref: Media cuadra de la Plaza de Imperial</span></p>
+                            </div>
+                            <div class="pt-4 border-t border-outline-variant/60 flex items-center justify-between">
+                                <a href="tel:977166011" class="text-xs font-bold text-primary flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-sm">phone</span> 977 166 011
+                                </a>
+                                <a href="https://maps.app.goo.gl/W6L1RC6ghCJHTGKc7" target="_blank" class="text-xs font-bold text-secondary-dark hover:underline">Cómo llegar →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sede 3 -->
+                    <div class="bg-surface rounded-2xl overflow-hidden shadow-sm border border-outline-variant/60 flex flex-col justify-between reveal">
+                        <div class="h-48 relative bg-slate-200">
+                            <img class="w-full h-full object-cover" alt="Sede San Vicente Happy Dent" src="img/sede_sanvicente.jpg"/>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full font-headline font-bold text-[10px] uppercase tracking-wider mb-3">Sede San Vicente</span>
+                                <h3 class="font-headline font-bold text-xl text-primary mb-1">Av. Mariscal Benavides 253</h3>
+                                <p class="text-xs text-on-surface-variant mb-4">San Vicente de Cañete<br/><span class="font-semibold text-secondary-dark">Ref: Frente al arco Santa Rosa</span></p>
+                            </div>
+                            <div class="pt-4 border-t border-outline-variant/60 flex items-center justify-between">
+                                <a href="tel:914278258" class="text-xs font-bold text-primary flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-sm">phone</span> 914 278 258
+                                </a>
+                                <a href="https://maps.app.goo.gl/SPytCdWNVLgoHrQFA" target="_blank" class="text-xs font-bold text-secondary-dark hover:underline">Cómo llegar →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVO: BANNER "CALL TO ACTION" DE TRANSICIÓN AZUL (IGUAL A TU IMAGEN) -->
+        <section class="relative w-full bg-[#00328a] py-20 px-6 sm:px-12 overflow-hidden text-center text-white reveal">
+            <!-- Muela Translúcida de Fondo Centrada -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+                <span class="material-symbols-outlined text-[320px] text-white">dentistry</span>
+            </div>
+
+            <!-- Contenido Centrado -->
+            <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+                <h2 class="font-headline text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                    ¿Listo para transformar tu sonrisa?
+                </h2>
+                <p class="font-body text-base sm:text-lg text-blue-100 mb-8 max-w-xl font-normal leading-relaxed">
+                    Agenda tu consulta hoy mismo y da el primer paso hacia una salud dental óptima.
+                </p>
+                <a href="https://wa.me/51952429403?text=¡Hola!%20Deseo%20agendar%20una%20cita%20en%20Happy%20Dent." target="_blank" class="inline-flex items-center gap-2 bg-[#008837] hover:bg-[#006d2c] text-white px-8 py-4 rounded-xl font-headline font-bold text-base shadow-xl transition-all duration-300 hover:scale-105">
+                    <span>Agendar Cita</span>
+                    <span class="material-symbols-outlined text-xl">calendar_month</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Opiniones -->
+        <section id="opiniones" class="py-16 md:py-24 px-6 sm:px-12 bg-surface border-t border-outline-variant/60">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4">Lo que dicen nuestros pacientes</h2>
+                    <p class="font-body text-base text-on-surface-variant max-w-xl mx-auto">La mejor recompensa es ver sonreír a las familias de Cañete.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Opinión 1 -->
+                    <div class="bg-background p-8 rounded-2xl border border-outline-variant/60 shadow-sm flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex gap-1 mb-4 text-amber-500">
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant italic mb-6 leading-relaxed">
+                                "Excelente atención del Dr. Samuel Huarache. Me hice una curación y endodoncia, no sentí absolutamente nada de dolor. Muy recomendado en Cañete."
+                            </p>
+                        </div>
+                        <p class="font-headline font-bold text-xs uppercase tracking-wider text-primary">— Maria L. (Imperial)</p>
+                    </div>
+
+                    <!-- Opinión 2 -->
+                    <div class="bg-background p-8 rounded-2xl border border-outline-variant/60 shadow-sm flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex gap-1 mb-4 text-amber-500">
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant italic mb-6 leading-relaxed">
+                                "Llevo mi tratamiento de ortodoncia en la sede de San Vicente y los cambios son notorios. La consulta gratis de diagnóstico me convenció de iniciar aquí."
+                            </p>
+                        </div>
+                        <p class="font-headline font-bold text-xs uppercase tracking-wider text-primary">— Juan P. (San Vicente)</p>
+                    </div>
+
+                    <!-- Opinión 3 -->
+                    <div class="bg-background p-8 rounded-2xl border border-outline-variant/60 shadow-sm flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex gap-1 mb-4 text-amber-500">
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                                <span class="material-symbols-outlined filled text-xl">star</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant italic mb-6 leading-relaxed">
+                                "Llevé a mi hijito para su primera revisión y tuvieron una paciencia de oro. No le dio nada de miedo. Súper amables en la recepción."
+                            </p>
+                        </div>
+                        <p class="font-headline font-bold text-xs uppercase tracking-wider text-primary">— Rosa M. (Imperial)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVO: SECCIÓN DE PREGUNTAS FRECUENTES (FAQ) -->
+        <section id="faq" class="py-16 md:py-24 px-6 sm:px-12 bg-surface-container-low border-t border-outline-variant/60">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-xs font-headline font-bold uppercase tracking-widest text-secondary-dark block mb-2">Resuelve tus Dudas</span>
+                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-primary mb-4">Preguntas Frecuentes</h2>
+                    <p class="font-body text-base text-on-surface-variant">Todo lo que necesitas saber antes de tu primera consulta en Happy Dent.</p>
+                </div>
+
+                <div class="space-y-4 reveal">
+                    
+                    <!-- FAQ 1 -->
+                    <details class="bg-surface rounded-2xl p-6 border border-outline-variant/60 shadow-sm group [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-headline font-bold text-lg text-primary">
+                            <span>¿Realmente la primera consulta es totalmente gratis?</span>
+                            <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40 pt-4">
+                            ¡Sí! En Clínica Dental Happy Dent tu primera evaluación y diagnóstico clínico son completamente gratis. Te evaluamos, te explicamos el plan de tratamiento que necesitas y te damos la cotización sin ningún compromiso.
+                        </p>
+                    </details>
+
+                    <!-- FAQ 2 -->
+                    <details class="bg-surface rounded-2xl p-6 border border-outline-variant/60 shadow-sm group [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-headline font-bold text-lg text-primary">
+                            <span>¿Los tratamientos como la endodoncia o extracciones duelen?</span>
+                            <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40 pt-4">
+                            No. Nuestro equipo trabaja con técnicas modernas y anestésicos locales de alta eficacia que garantizan procedimientos 100% cómodos y sin dolor durante tu consulta.
+                        </p>
+                    </details>
+
+                    <!-- FAQ 3 -->
+                    <details class="bg-surface rounded-2xl p-6 border border-outline-variant/60 shadow-sm group [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-headline font-bold text-lg text-primary">
+                            <span>¿Qué facilidades o métodos de pago aceptan?</span>
+                            <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40 pt-4">
+                            Aceptamos efectivo, Yape, Plin y tarjetas de débito/crédito. Además, para tratamientos como la ortodoncia (brackets), ofrecemos planes de pago fraccionados por mensualidades.
+                        </p>
+                    </details>
+
+                    <!-- FAQ 4 -->
+                    <details class="bg-surface rounded-2xl p-6 border border-outline-variant/60 shadow-sm group [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-headline font-bold text-lg text-primary">
+                            <span>¿En qué horarios atienden y en qué sedes están?</span>
+                            <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40 pt-4">
+                            Atendemos de Lunes a Sábado de 9:00 AM a 8:00 PM. Contamos con 2 sedes en Imperial (Jr. El Carmen 421 y 437) y 1 sede en San Vicente de Cañete (Av. Mariscal Benavides 253).
+                        </p>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Potenciado -->
+    <footer class="bg-tertiary text-white pt-16 pb-12 font-body border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <img src="img/logo.jpg" alt="Happy Dent Logo Footer" class="h-16 w-auto object-contain">
+                        <div class="flex flex-col">
+                            <span class="font-headline font-bold text-lg text-white leading-none">HAPPY DENT</span>
+                            <span class="font-body text-[10px] tracking-widest text-secondary font-bold uppercase mt-1">Clínica Dental</span>
+                        </div>
+                    </a>
+                    <p class="text-xs text-white/70 leading-relaxed">
+                        Especialistas en el cuidado y tratamiento de la salud bucal. La satisfacción de tu sonrisa con atención personalizada sin dolor.
+                    </p>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-headline font-bold text-sm text-white uppercase tracking-wider mb-4">Navegación</h4>
+                    <ul class="space-y-2 text-xs text-white/70">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#tratamientos" class="hover:text-white transition-colors">Tratamientos</a></li>
+                        <li><a href="#casos" class="hover:text-white transition-colors">Antes y Después</a></li>
+                        <li><a href="#sedes" class="hover:text-white transition-colors">Nuestras Sedes</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">Preguntas Frecuentes</a></li>
+                        <li><a href="#opiniones" class="hover:text-white transition-colors">Opiniones</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-headline font-bold text-sm text-white uppercase tracking-wider mb-4">Horario de Atención</h4>
+                    <ul class="space-y-2 text-xs text-white/70">
+                        <li class="flex justify-between py-1 border-b border-white/10">
+                            <span>Lunes - Sábado:</span>
+                            <span class="text-white font-medium">9:00 AM - 8:00 PM</span>
+                        </li>
+                        <li class="flex justify-between py-1">
+                            <span>Domingos:</span>
+                            <span class="text-secondary font-medium">Previa cita</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="font-headline font-bold text-sm text-white uppercase tracking-wider mb-4">Contacto Directo</h4>
+                    <ul class="space-y-2.5 text-xs text-white/70">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm text-secondary">phone</span>
+                            <span>Sede Imperial 1: 952 429 403</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm text-secondary">phone</span>
+                            <span>Sede Imperial 2: 977 166 011</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm text-secondary">phone</span>
+                            <span>Sede San Vicente: 914 278 258</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm text-secondary">mail</span>
+                            <span>happydentc52@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
+                <p>© 2026 Clínica Dental Happy Dent. Dr. Samuel Huarache P. Todos los derechos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/happydent2013?locale=es_LA" target="_blank" class="hover:text-white transition-colors">Facebook</a>
+                    <a href="https://instagram.com/happydent_2013" target="_blank" class="hover:text-white transition-colors">Instagram</a>
+                    <a href="https://tiktok.com/@happydent2013" target="_blank" class="hover:text-white transition-colors">TikTok</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/51952429403?text=¡Hola!%20Deseo%20agendar%20mi%20consulta%20gratuita%20en%20Happy%20Dent." target="_blank" aria-label="Contacto WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20ba57] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.996.589 3.854 1.603 5.421l-1.635 5.98 6.136-1.61c1.517.88 3.272 1.388 5.127 1.388 5.514 0 10-4.486 10-10s-4.486-10-10.032-10zm5.82 14.179c-.244.688-1.428 1.354-1.977 1.411-.519.054-1.189.245-3.837-.828-3.21-1.299-5.234-4.57-5.393-4.783-.158-.213-1.299-1.73-1.299-3.298 0-1.568.82-2.338 1.11-2.658.291-.32.635-.4.847-.4.213 0 .425.002.609.01.196.008.458-.074.717.548.263.629.898 2.193.978 2.355.08.163.133.353.026.567-.106.213-.159.346-.318.533-.159.187-.335.417-.478.56-.159.158-.325.33-.14.647.186.318.828 1.368 1.776 2.213 1.22 1.087 2.248 1.424 2.566 1.583.318.158.503.133.688-.08.186-.213.795-.927 1.008-1.245.213-.318.425-.265.716-.158.291.106 1.854.874 2.172 1.033.318.158.53.238.609.37.08.133.08.767-.164 1.455z"/>
+        </svg>
+    </a>
+
+    <!-- JavaScript Integrado -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer para Animaciones Reveal
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // Header Shadow on Scroll
+            const header = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('shadow-md');
+                }
+            });
+
+            // Menú Móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function openMenu() {
+                mobileOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileOverlay.classList.remove('opacity-0');
+                    mobileSidebar.classList.remove('translate-x-full');
+                }, 10);
+            }
+
+            function closeMenu() {
+                mobileSidebar.classList.add('translate-x-full');
+                mobileOverlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    mobileOverlay.classList.add('hidden');
+                }, 300);
+            }
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+        });
+    </script>
+</body>
+</html>
